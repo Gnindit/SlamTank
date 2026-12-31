@@ -1,0 +1,43 @@
+# Lokala uppgifter och miljö
+/include/wifi_secrets.h
+/ota_secrets.json
+/platformio.local.ini
+/.private-backups/
+.env
+.env.*
+!.env.example
+
+# PlatformIO, IDE och agentinställningar
+.pio/
+.vscode/
+.idea/
+.agents/
+.codex/
+
+# Kompilerade filer (firmware innehåller lokala WiFi-uppgifter)
+*.bin
+*.elf
+*.hex
+*.o
+*.a
+*.map
+*.d
+build/
+dist/
+
+# Loggar, exporter, backupfiler och kraschdumpar
+*.log
+/tankhistorik*.json
+/history-*.json
+core
+core.*
+*.dump
+*.bak
+*.tmp
+*~
+*.swp
+*.swo
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
