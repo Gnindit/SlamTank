@@ -343,14 +343,14 @@ Det kräver inga egna GitHub-hemligheter: uppladdningen använder GitHubs tillf�
 `GITHUB_TOKEN` med skrivrättighet endast i publiceringsjobbet. Byggjobbet kör med
 läsrättighet och hämtar ingen lokal WiFi-/OTA-/USB-konfiguration. Beroenden,
 firmware, värdtester, version, chip, storlek och checksumma kontrolleras innan filer
-bifogas. En push till main eller pull request bygger/testar utan att skapa releaser.
+bifogas. Workflowen startar endast när en release publiceras; push och pull request
+startar ingen körning.
 Utkast och prereleaser bifogar inte firmware.
 
-En redan publicerad release kan fyllas på eller byggas om via **Actions → Firmware →
-Run workflow**, där du anger dess befintliga tagg i `release_tag`. Körningen hämtar
-exakt den taggens kod och ersätter eventuella assets med samma namn. Lämna fältet
-tomt för en testbyggning utan uppladdning. Workflowen skapar inte releaser eller
-taggar och installerar aldrig något på hårdvaran.
+En releasebyggning kan köras om via **Actions → Firmware → välj körningen →
+Re-run all jobs**. Körningen hämtar exakt samma taggs kod och ersätter eventuella
+assets med samma namn. Workflowen skapar inte releaser eller taggar och
+installerar aldrig något på hårdvaran.
 
 För att i stället bygga och paketera manuellt på datorn:
 

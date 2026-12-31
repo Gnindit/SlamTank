@@ -1,38 +1,29 @@
 name: Firmware
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   release:
     types: [published]
-  workflow_dispatch:
-    inputs:
-      release_tag:
-        description: Existing stable release tag to rebuild and attach assets to (blank = test only)
-        required: false
-        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: firmware-${{ github.event.release.tag_name || inputs.release_tag || github.ref }}
+  group: firmware-${{ github.event.release.tag_name }}
   cancel-in-progress: false
 
 jobs:
   build:
-    if: github.event_name != 'release' || (!github.event.release.prerelease && !github.event.release.draft)
+    if: '!github.event.release.prerelease && !github.event.release.draft'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       version: ${{ steps.release.outputs.version }}
       publish: ${{ steps.release.outputs.publish }}
     steps:
-      - name: Check out the exact release tag or CI ref
+      - name: Check out the exact release tag
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ (github.event.release.tag_name || inputs.release_tag) && format('refs/tags/{0}', github.event.release.tag_name || inputs.release_tag) || github.ref }}
+          ref: ${{ format('refs/tags/{0}', github.event.release.tag_name) }}
           persist-credentials: false
 
       - name: Set up Python
