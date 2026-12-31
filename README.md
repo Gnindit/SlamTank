@@ -313,7 +313,32 @@ installationen sparas väntande historik, mätningen pausas och webbsidan visar 
 och nedladdningsförlopp. WiFi-inställningar och historik bevaras. Automatisk omstart
 och befintlig OTA-hälsokontroll/rollback används efter lyckad installation.
 
-Bygg och förbered filen inför en **manuell** GitHub Release, till exempel:
+GitHub bygger och bifogar firmware automatiskt när du publicerar en release:
+
+1. Öppna **Releases → Draft a new release** på GitHub.
+2. Skapa en ny tagg, t.ex. **v1.0.0**, med senaste **main** som mål. Taggen måste
+   innehålla `.github/workflows/firmware.yml`; gamla taggar på äldre kod får inte
+   automatiskt den nya byggfunktionen.
+3. Ange titel/anteckningar, välj senaste release och lämna prerelease avmarkerat.
+4. Välj **Publish release**. Under **Actions → Firmware** visas byggning/tester.
+5. När körningen är klar finns **slamtank-esp32s3.bin** och **SHA256SUMS** under
+   release Assets. Då kan SlamTank hitta och installera den nya versionen.
+
+Ingen lokal kompilering eller manuell uppladdning av firmware behövs i detta flöde.
+Det kräver inga egna GitHub-hemligheter: uppladdningen använder GitHubs tillfälliga
+`GITHUB_TOKEN` med skrivrättighet endast i publiceringsjobbet. Byggjobbet kör med
+läsrättighet och hämtar ingen lokal WiFi-/OTA-/USB-konfiguration. Beroenden,
+firmware, värdtester, version, chip, storlek och checksumma kontrolleras innan filer
+bifogas. En push till main eller pull request bygger/testar utan att skapa releaser.
+Utkast och prereleaser bifogar inte firmware.
+
+En redan publicerad release kan fyllas på eller byggas om via **Actions → Firmware →
+Run workflow**, där du anger dess befintliga tagg i `release_tag`. Körningen hämtar
+exakt den taggens kod och ersätter eventuella assets med samma namn. Lämna fältet
+tomt för en testbyggning utan uppladdning. Workflowen skapar inte releaser eller
+taggar och installerar aldrig något på hårdvaran.
+
+För att i stället bygga och paketera manuellt på datorn:
 
 ```sh
 SLAMTANK_VERSION=v1.0.0 pio run -e esp32-s3-handover
@@ -324,8 +349,8 @@ Skapa sedan själv en release med taggen **v1.0.0** på GitHub och bifoga
 **`dist/v1.0.0/slamtank-esp32s3.bin`**. Markera releasen som senaste fullständiga
 release. `SHA256SUMS` kan också bifogas för manuell kontroll. GitHubs automatiska
 `sha256:`-digest för binärfilen används av enheten; en fil utan digest avvisas.
-Källkodsarkiven som GitHub skapar automatiskt räcker inte. Inget skript publicerar,
-pushar, skapar taggar eller laddar upp till hårdvaran.
+Källkodsarkiven som GitHub skapar automatiskt räcker inte. De lokala bygg- och
+paketeringskommandona publicerar inget och installerar inget på hårdvaran.
 
 Handover-miljön bäddar inte in privata WiFi-standarduppgifter. Paketeringen kräver
 matchande version, byggmetadata och SHA-256, rätt ESP32-S3-image samt storlek som

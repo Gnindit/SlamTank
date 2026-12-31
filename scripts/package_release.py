@@ -1,4 +1,4 @@
-"""Prepare assets for a manually published GitHub release. Does not publish."""
+"""Prepare release assets locally or in CI. This script does not publish."""
 import argparse
 import hashlib
 import json
