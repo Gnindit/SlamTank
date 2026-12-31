@@ -332,7 +332,9 @@ matchande version, byggmetadata och SHA-256, rätt ESP32-S3-image samt storlek s
 ryms i OTA-partitionen. Den kräver också `otaPasswordRequired = false` för att
 utesluta privata OTA-uppgifter. Använd denna miljö för offentliga releasefiler. Uppgifterna
 som ägaren sparat i NVS används även efter uppdateringen. Vanliga lokala byggen
-utan `SLAMTANK_VERSION` visas som `development`.
+utan `SLAMTANK_VERSION` visas som `development`. Versionen som faktiskt körs visas
+överst på Översikt, i GitHub-uppdateringssektionen på Diagnostik och på `/update`.
+Den läses från firmwarens inbäddade bygginformation, oberoende av senaste GitHub-release.
 
 HTTPS-servercertifikat verifieras mot inbäddade offentliga CA-rötter; osäker TLS
 används inte. Endast detta repos releaseadress och GitHubs tillåtna filservrar

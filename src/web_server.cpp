@@ -3,6 +3,7 @@
 #include "modbus_manager.h"
 #include "ota_manager.h"
 #include "web_assets.h"
+#include "build_info.h"
 #include "wifi_manager.h"
 #include "github_update.h"
 #include <ArduinoJson.h>
@@ -25,6 +26,7 @@ void status() {
     const auto& s = modbusState();
     const uint64_t now = uptimeMs();
     json["uptimeMs"] = now;
+    json["firmwareVersion"] = BuildInfo::version;
     json["staleAfterMs"] = Config::staleMs;
     json["webPollMs"] = Config::webPollMs;
     json["webRequestTimeoutMs"] = Config::webRequestTimeoutMs;

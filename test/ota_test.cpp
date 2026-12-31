@@ -22,6 +22,9 @@ int main() {
     } else {
         assert(server.code == 200); // Empty credentials: no HTTP challenge or ArduinoOTA password.
     }
+    updatePage();
+    assert(server.code == 200 && strstr(server.body.c_str(), BuildInfo::version));
+    assert(!strstr(server.body.c_str(), "CURRENT_FIRMWARE_VERSION"));
     server.token="wrong"; server.chunk(); server.post();
     assert(server.code == 400 && Update.begins == 0);
     server.contentType="application/octet-stream"; server.chunk(); server.post();

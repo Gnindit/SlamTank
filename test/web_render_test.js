@@ -33,8 +33,10 @@ const channel = {name:'Slam tank',unit:'%',enabled:true,valid:true,latestValid:t
 const history = {forecastReady:false,fullReached:true,timeSynced:true,timeConsistent:true,
  storageOk:true,tankFullM:2,legacyArchiveAvailable:true,channelEnabled:true};
 const state = {channels:[channel],history,modbus:{connected:true,enabled:true,stale:false,blocks:[]},
- wifi:{connected:true,ip:'test'},uptimeMs:1000};
+ wifi:{connected:true,ip:'test'},uptimeMs:1000,firmwareVersion:'v1.2.3'};
 render(state);
+assert($('firmware-version').textContent === 'v1.2.3', 'Overview must show the running firmware version');
+assert($('github-current').textContent === 'v1.2.3', 'Update section must show the same running version');
 history.filesystem = {totalBytes:2097152,usedBytes:524288,freeBytes:1572864};
 render(state);
 const storageValue = i => $('history-storage').children[i].children[1].textContent;

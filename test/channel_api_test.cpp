@@ -32,6 +32,7 @@ int main() {
     status();
     DynamicJsonDocument result(16384);
     assert(server.code == 200 && !deserializeJson(result, server.body.c_str()));
+    assert(result["firmwareVersion"] == BuildInfo::version);
     assert(result["modbus"]["connected"].as<bool>());
     for (unsigned i = 0; i < 4; ++i) {
         const auto c = result["channels"][i];

@@ -1,6 +1,7 @@
 #include "ota_manager.h"
 #include "history_manager.h"
 #include "config.h"
+#include "build_info.h"
 #include "wifi_manager.h"
 #include "ota_secrets_generated.h"
 #include <ArduinoOTA.h>
@@ -74,11 +75,12 @@ void updatePage() {
     String page = R"HTML(<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Slam tank · Firmware</title><link rel="stylesheet" href="/style.css"><body>
 <header><a class="brand" href="/">◉ SLAM TANK</a><nav><a href="/diagnostics">Diagnostik</a></nav></header>
-<main><article class="card system"><h1>Uppdatera firmware</h1><p>Välj firmware.bin för SlamTank ESP32-S3. Program och webbgränssnitt uppdateras tillsammans. Historiken bevaras.</p>
+<main><article class="card system"><h1>Uppdatera firmware</h1><p>Version som körs: <strong>CURRENT_FIRMWARE_VERSION</strong></p><p>Välj firmware.bin för SlamTank ESP32-S3. Program och webbgränssnitt uppdateras tillsammans. Historiken bevaras.</p>
 <p>Mätningen pausas under uppladdningen. Enheten startar om efter lyckad uppdatering. Bryt inte strömmen.</p>
 <form id="upload"><input id="image" type="file" accept=".bin" required><button>Uppdatera</button></form><p id="result" role="status"></p></article></main>
 <script>document.getElementById('upload').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;const r=document.getElementById('result');r.textContent='Laddar upp…';try{const f=new FormData();f.append('firmware',document.getElementById('image').files[0]);const x=await fetch('/update',{method:'POST',credentials:'same-origin',headers:{'X-OTA-Token':'TOKEN'},body:f});r.textContent=await x.text();}catch(err){r.textContent='Anslutningen bröts. Kontrollera enhetens status innan du försöker igen.';}finally{b.disabled=false;}};</script></body></html>)HTML";
     page.replace("TOKEN", csrf);
+    page.replace("CURRENT_FIRMWARE_VERSION", BuildInfo::version);
     http->send(200, "text/html; charset=utf-8", page);
 }
 void uploadChunk() {

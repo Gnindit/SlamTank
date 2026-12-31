@@ -35,6 +35,9 @@ function channelState(c) {
 let webPollMs = 5000, webRequestTimeoutMs = 2500, webOfflineMs = 13000;
 let lastChannels = [];
 function render(s) {
+  const version = typeof s.firmwareVersion === 'string' && s.firmwareVersion ? s.firmwareVersion : '—';
+  if ($('firmware-version')) $('firmware-version').textContent = version;
+  if ($('github-current')) $('github-current').textContent = version;
   lastChannels = s.channels;
   if (Number.isFinite(s.webPollMs) && s.webPollMs > 0) webPollMs = s.webPollMs;
   if (Number.isFinite(s.webRequestTimeoutMs) && s.webRequestTimeoutMs > 0) webRequestTimeoutMs = s.webRequestTimeoutMs;
