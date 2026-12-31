@@ -33,6 +33,21 @@ g++ "${flags[@]}" -Itest/ota_stubs -Itest/history_stubs -I"$json_include" \
 g++ "${flags[@]}" -DSLAMTANK_NO_WIFI_DEFAULTS -Itest/wifi_stubs -Itest/ota_stubs \
     -I"$json_include" test/wifi_test.cpp -o "$testdir/wifi"
 "$testdir/wifi"
+g++ "${flags[@]}" -DSLAMTANK_NO_WIFI_DEFAULTS -Itest/wifi_stubs -Itest/ota_stubs \
+    -I"$json_include" test/wifi_migration_test.cpp -o "$testdir/wifi-migration"
+"$testdir/wifi-migration"
+mkdir "$testdir/wifi-defaults"
+cp "$testdir/tank-enabled/"*.h "$testdir/wifi-defaults/"
+cat > "$testdir/wifi-defaults/wifi_secrets.h" <<'HEADER'
+#pragma once
+namespace Config {
+constexpr char wifiSsid[] = "Build test network";
+constexpr char wifiPassword[] = "build-test-password";
+}
+HEADER
+g++ -I"$testdir/wifi-defaults" "${flags[@]}" -Itest/wifi_stubs -Itest/ota_stubs \
+    -I"$json_include" test/wifi_migration_test.cpp -o "$testdir/wifi-defaults-test"
+"$testdir/wifi-defaults-test"
 g++ "${flags[@]}" test/github_policy_test.cpp -o "$testdir/github-policy"
 "$testdir/github-policy"
 g++ "${flags[@]}" -Wno-deprecated-declarations -Itest/github_stubs -Itest/ota_stubs \
@@ -79,6 +94,7 @@ for moment in ['2026-03-29T00:59:00', '2026-03-29T01:00:00', '2026-10-25T00:59:0
 print('Stockholm DST transitions: OK')
 PY
 if command -v gjs >/dev/null; then
+    gjs test/wifi_page_test.js
     gjs -c 'const GLib = imports.gi.GLib; const ByteArray = imports.byteArray; const [ok, data] = GLib.file_get_contents("data/github.js"); new Function(ByteArray.toString(data)); print("GitHub UI JavaScript syntax: OK");'
     gjs -c 'const GLib = imports.gi.GLib; const ByteArray = imports.byteArray; const [ok, data] = GLib.file_get_contents("data/app.js"); new Function(ByteArray.toString(data)); print("JavaScript syntax: OK");'
     gjs test/web_render_test.js

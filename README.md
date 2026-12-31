@@ -170,7 +170,10 @@ För att byta vilket nätverk enheten ansluter till:
    Länken **WiFi** finns också i det vanliga webbgränssnittet på routerns IP-adress.
 3. Ange den nya ägarens nätverksnamn (SSID) och WiFi-lösenord och välj
    **Spara och anslut**. Routern måste erbjuda 2,4 GHz.
-4. Status visar om anslutningen lyckades och vilken IP-adress routern gav enheten.
+4. När anslutningen fått en IP-adress visar panelen **IP-adress från din router**
+   adressen och en klickbar länk till översikten. Anslut telefonen/datorn till det
+   nya lokala WiFi-nätverket och öppna länken. Spara gärna adressen som bokmärke.
+   Under anslutningen visas väntestatus; ingen gammal IP-adress presenteras som ny.
    Om anslutningen bryts vid kanalbytet, anslut till SlamTank AP igen.
    Vid felaktiga uppgifter kan du försöka igen under återstoden av de fem minuterna,
    eller starta om enheten för att få en ny period. Sidan visar återstående AP-tid.
@@ -184,13 +187,24 @@ AP:n och HTTP-trafiken är okrypterade. Befintlig OTA-policy gäller även på A
 med `otaPasswordRequired = false` är `/update` tillgänglig utan lösenord även där.
 
 Uppgifterna sparas tillsammans i en egen NVS-post och används framför eventuella
-standarduppgifter i `include/wifi_secrets.h`. Omstart, vanlig USB-uppladdning och OTA
-bevarar inställningarna. Ingen automatisk återgång till den gamla routern görs när
+standarduppgifter i `include/wifi_secrets.h`. När egen sparad konfiguration saknas
+sparar firmware sina giltiga standarduppgifter i NVS. En offentlig firmware kan
+även migrera äldre uppgifter som redan ligger i ESP32:s WiFi-drivrutin. Befintliga
+ägarinställningar skrivs inte över av denna migrering. Omstart, vanlig
+USB-uppladdning och OTA bevarar inställningarna. Ingen automatisk återgång till den gamla routern görs när
 sparade uppgifter är fel; starta vid behov om enheten och rätta dem via AP:n.
 Sparandet förlänger inte AP-perioden. Mätning och historik fortsätter när
 WiFi ändras, utan omstart. AP:n ger ingen internetdelning och har ingen automatisk
 inloggningsportal; öppna adressen ovan manuellt. AP och router använder samma
 radiokanal. Routerns nät bör inte också använda `192.168.4.0/24`.
+
+**Återanslutning efter uppdatering till v1.0.0:** Den versionen saknar migreringen
+ovan och innehåller inga privata standarduppgifter. Om tidigare firmware bara
+använde inbyggda uppgifter kan routeranslutningen därför utebli. Starta om enheten,
+anslut till **SlamTank AP** inom fem minuter och öppna `http://192.168.4.1/wifi`.
+Logga in med **admin/admin**, spara routerns uppgifter och invänta IP-adressen på
+sidan. Anslut sedan datorn eller telefonen till routerns nät och öppna den adressen.
+Detta kräver ingen flashradering och bevarar historiken.
 
 För hårdvara som ska lämnas vidare, bygg utan inbäddade privata WiFi-uppgifter:
 

@@ -6,14 +6,16 @@ struct IPAddress {
     IPAddress(int, int, int, int) {}
     bool operator==(const IPAddress&) const { return true; }
 };
-struct TestIP { String toString() { return "192.0.2.1"; } };
+struct TestIP { String value; String toString() { return value; } };
 struct TestWiFi {
     int state = 0, modeValue = 0;
     bool ap = false, persistence = true;
     unsigned begins = 0, reconnects = 0, disconnects = 0;
     String ssid, password;
+    String ip = "192.0.2.1";
     int status() { return state; }
-    TestIP localIP() { return {}; }
+    TestIP localIP() { return {ip}; }
+    String SSID() { return ssid; }
     void persistent(bool value) { persistence = value; }
     void mode(int value) { modeValue = value; }
     int getMode() { return modeValue; }
